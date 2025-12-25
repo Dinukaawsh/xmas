@@ -24,3 +24,316 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Snowflake Animation */
+@keyframes snow {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.animate-snow {
+  animation: snow linear infinite;
+}
+
+/* Twinkling Animation */
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle 2s ease-in-out infinite;
+}
+
+.animate-twinkle-delayed {
+  animation: twinkle 2s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+/* Glowing Tree Animation */
+@keyframes glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 5px rgba(34, 197, 94, 0.5));
+  }
+  50% {
+    filter: drop-shadow(0 0 20px rgba(34, 197, 94, 0.8))
+      drop-shadow(0 0 30px rgba(34, 197, 94, 0.6));
+  }
+}
+
+.animate-glow {
+  animation: glow 3s ease-in-out infinite;
+}
+
+.animate-glow-delayed {
+  animation: glow 3s ease-in-out infinite;
+  animation-delay: 1.5s;
+}
+
+/* Ornament Glow Animation */
+@keyframes ornamentGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 5px currentColor, 0 0 10px currentColor,
+      0 0 15px currentColor;
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 10px currentColor, 0 0 20px currentColor,
+      0 0 30px currentColor;
+    transform: scale(1.1);
+  }
+}
+
+/* Apply glow to ornaments */
+.bg-red-500,
+.bg-yellow-400,
+.bg-blue-400,
+.bg-purple-400,
+.bg-pink-400,
+.bg-orange-400,
+.bg-cyan-400,
+.bg-rose-400,
+.bg-lime-400 {
+  animation: ornamentGlow 2s ease-in-out infinite;
+}
+
+/* Fade In Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 1s ease-out;
+}
+
+.animate-fade-in-delayed {
+  animation: fadeIn 1.5s ease-out;
+  animation-delay: 0.5s;
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+
+/* Crazy Heading Animation */
+@keyframes crazyBounce {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  25% {
+    transform: scale(1.05) rotate(-2deg);
+  }
+  50% {
+    transform: scale(1.1) rotate(2deg);
+  }
+  75% {
+    transform: scale(1.05) rotate(-1deg);
+  }
+}
+
+@keyframes crazyGlow {
+  0%,
+  100% {
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8),
+      0 0 20px rgba(255, 255, 255, 0.6), 0 0 30px rgba(255, 255, 255, 0.4),
+      0 0 40px rgba(255, 255, 255, 0.2);
+  }
+  50% {
+    text-shadow: 0 0 20px rgba(255, 255, 255, 1),
+      0 0 40px rgba(255, 255, 255, 0.8), 0 0 60px rgba(255, 255, 255, 0.6),
+      0 0 80px rgba(255, 255, 255, 0.4);
+  }
+}
+
+.crazy-heading {
+  animation: crazyBounce 3s ease-in-out infinite,
+    crazyGlow 2s ease-in-out infinite;
+  letter-spacing: 0.02em;
+  filter: brightness(1.2);
+  font-weight: 400;
+}
+
+/* Christmas Light Animation */
+@keyframes lightFlicker {
+  0%,
+  100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+  25% {
+    opacity: 0.8;
+    filter: brightness(0.7);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.2);
+  }
+  75% {
+    opacity: 0.9;
+    filter: brightness(0.9);
+  }
+}
+
+.animate-light {
+  animation: lightFlicker 1.5s ease-in-out infinite;
+}
+
+/* Sparkle Animation */
+@keyframes sparkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(180deg);
+  }
+}
+
+.animate-sparkle {
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+/* Garland/Tinsel Animation */
+@keyframes garland {
+  0%,
+  100% {
+    opacity: 0.8;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+.animate-garland {
+  animation: garland 3s ease-in-out infinite;
+}
+
+/* Star Pulse Animation */
+@keyframes starPulse {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.8));
+  }
+  50% {
+    transform: scale(1.1) rotate(180deg);
+    filter: drop-shadow(0 0 40px rgba(255, 215, 0, 1));
+  }
+}
+
+.animate-star-pulse {
+  animation: starPulse 2s ease-in-out infinite;
+}
+
+/* Falling Gift Box Animation */
+@keyframes fallGift {
+  0% {
+    transform: translateY(-100px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.animate-fall-gift {
+  animation: fallGift linear;
+}
+
+/* Combined Tree Animation - Bounce, Shake, and Scale */
+@keyframes treeBounce {
+  0%,
+  100% {
+    transform: scale(1) translateY(0) rotate(0deg);
+  }
+  12.5% {
+    transform: scale(1.05) translateY(-3px) rotate(-1deg);
+  }
+  25% {
+    transform: scale(1.08) translateY(-6px) rotate(1deg);
+  }
+  37.5% {
+    transform: scale(1.1) translateY(-8px) rotate(-1deg);
+  }
+  50% {
+    transform: scale(1.12) translateY(-10px) rotate(2deg);
+  }
+  62.5% {
+    transform: scale(1.1) translateY(-8px) rotate(-1deg);
+  }
+  75% {
+    transform: scale(1.08) translateY(-6px) rotate(1deg);
+  }
+  87.5% {
+    transform: scale(1.05) translateY(-3px) rotate(-0.5deg);
+  }
+}
+
+.animate-tree-bounce {
+  animation: treeBounce 3s ease-in-out infinite;
+}
+
+/* Tree Glow Animation */
+@keyframes treeGlow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 30px rgba(34, 197, 94, 0.7))
+      drop-shadow(0 0 60px rgba(34, 197, 94, 0.5)) brightness(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 50px rgba(34, 197, 94, 1))
+      drop-shadow(0 0 100px rgba(34, 197, 94, 0.9))
+      drop-shadow(0 0 150px rgba(34, 197, 94, 0.7)) brightness(1.3);
+  }
+}
+
+.animate-tree-glow {
+  animation: treeGlow 4s ease-in-out infinite;
+}
+
+/* Tree Shake Animation - separate for combining */
+@keyframes treeShake {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+  75% {
+    transform: rotate(-0.5deg);
+  }
+}
+
+.animate-tree-shake {
+  animation: treeShake 5s ease-in-out infinite;
+}
